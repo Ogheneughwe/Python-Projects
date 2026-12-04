@@ -1,0 +1,10 @@
+brief_field,available,note
+machine_id,No,"Product ID is unique on every row, so it identifies a record, not a machine. No machine-level history is possible."
+timestamp,No,No time column. UDI is only a row number.
+temperature,Yes,Air temperature [K] and Process temperature [K].
+vibration,No,Not in this dataset. Not analysed.
+rotational_speed,Yes,Rotational speed [rpm].
+torque,Yes,Torque [Nm].
+tool_wear,Yes,Tool wear [min] (minutes the current tool has been used).
+maintenance_history,Partly,Tool wear is the only maintenance-related signal. No service records or time since maintenance.
+failure_event,Yes,"Machine failure (0/1), plus five failure-mode flags."
