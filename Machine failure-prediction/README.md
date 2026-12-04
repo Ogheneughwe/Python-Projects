@@ -316,6 +316,7 @@ The model ranks records for inspection and supports the maintenance team. It doe
 **Ogheneughwe Godwin AKISE**<br>
 Data Science Intern, AMDOR Analytics · Intermediate Data Science Internship, Programme 02 (Manufacturing)
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ogheneughwe%20Akise-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ogheneughwe-akise)
 [![GitHub](https://img.shields.io/badge/GitHub-Ogheneughwe-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Ogheneughwe)
 
 <div align="center">
