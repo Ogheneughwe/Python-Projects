@@ -1,0 +1,6 @@
+model,pr_auc,roc_auc,recall,precision,f1,accuracy,pr_auc_sd
+Baseline: always 'no failure',0.034,0.5,0.0,0.0,0.0,0.966,0.0
+Baseline: logistic regression (raw),0.441,0.897,0.804,0.137,0.235,0.822,0.03
+Logistic regression (+features),0.459,0.923,0.841,0.162,0.271,0.847,0.042
+Random forest (+features),0.89,0.979,0.834,0.847,0.84,0.989,0.024
+XGBoost (+features),0.863,0.98,0.838,0.734,0.781,0.984,0.035
