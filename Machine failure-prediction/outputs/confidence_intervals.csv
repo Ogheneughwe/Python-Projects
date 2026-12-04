@@ -1,0 +1,5 @@
+metric,estimate,ci_low,ci_high,method
+Recall,0.853,0.75,0.918,Wilson
+Precision,0.841,0.737,0.909,Wilson
+PR-AUC,0.873,0.794,0.94,"Bootstrap (2,000)"
+ROC-AUC,0.969,0.936,0.994,"Bootstrap (2,000)"

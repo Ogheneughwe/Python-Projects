@@ -12,7 +12,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-compared-EC4E20?style=for-the-badge)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-Run%20all-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Report](https://img.shields.io/badge/Report-14%20pages-63A537?style=for-the-badge)
+![Report](https://img.shields.io/badge/Report-19%20pages-63A537?style=for-the-badge)
 ![Slides](https://img.shields.io/badge/Slides-11-D9730F?style=for-the-badge)
 
 **Data quality &nbsp;·&nbsp; Leakage control &nbsp;·&nbsp; Physical features &nbsp;·&nbsp; Model comparison &nbsp;·&nbsp; Cost-based threshold &nbsp;·&nbsp; Error analysis &nbsp;·&nbsp; Inspection plan**
@@ -120,7 +120,8 @@ Tool-wear failures happen at about 198–235 minutes of wear, where many healthy
 
 | | File |
 |---|---|
-| 📘 **Report** (14 pages: data, method, results, error analysis, limits, APA references) | [`report/Machine_Failure_Prediction_Report.pdf`](report/Machine_Failure_Prediction_Report.pdf) · [Word version](report/Machine_Failure_Prediction_Report.docx) |
+| 📘 **Report** (19 pages: abstract, literature, data, methodology with equations, results with 95 % confidence intervals, discussion, limitations, APA references) | [`report/Machine_Failure_Prediction_Report.pdf`](report/Machine_Failure_Prediction_Report.pdf) · [Word version](report/Machine_Failure_Prediction_Report.docx) |
+| 📝 **Project summary** (3 pages, with APA references) | [`report/Machine_Failure_Prediction_Project_Summary.pdf`](report/Machine_Failure_Prediction_Project_Summary.pdf) · [Word version](report/Machine_Failure_Prediction_Project_Summary.docx) |
 | 🖥 **Friday presentation** (11 slides with speaker notes) | [`presentation/AMDOR_Machine_Failure_Presentation.pptx`](presentation/AMDOR_Machine_Failure_Presentation.pptx) |
 | 🧾 **Model card** (intended use, assumptions, risks) | [`MODEL_CARD.md`](MODEL_CARD.md) |
 
@@ -208,7 +209,7 @@ Time-ordered check (last 20 % of rows, 39 failures): 28 caught, 11 missed, 11 fa
 | **Model** | Random forest, 300 trees, `max_features=0.5`, `min_samples_leaf=2`, `class_weight="balanced"`, seed 42 |
 | **Inputs** | product Type, air and process temperature, rotational speed, torque, tool wear; plus temperature gap, mechanical power and strain, built inside the pipeline |
 | **Output** | risk score from 0 to 1 (a ranking, not a calibrated probability); alert at **0.49** |
-| **Test results** | recall 0.853, precision 0.841, F1 0.847, ROC-AUC 0.969, PR-AUC 0.873 |
+| **Test results** | recall 0.853 (95 % CI 0.750–0.918), precision 0.841 (0.737–0.909), F1 0.847, ROC-AUC 0.969, PR-AUC 0.873 (0.794–0.940) |
 | **By failure mode** | heat 29/29, overstrain 16/16, power 13/13, tool wear 2/10, no mode 0/2 |
 | **Intended use** | rank records for inspection, alongside a tool-life rule; technicians decide |
 | **Out of scope** | automatic shutdown, causal claims, use on another plant without retraining |
@@ -267,12 +268,12 @@ Machine failure-prediction/
 │   ├── figures/                                       # 13 charts
 │   ├── models/failure_model.joblib                    # trained pipeline + threshold
 │   ├── models/failure_features.py                     # needed to load the model
-│   ├── metrics.json                                   # headline numbers
+│   ├── metrics.json, confidence_intervals.csv         # headline numbers and 95 % CIs
 │   ├── cv_model_comparison.csv, test_model_comparison.csv
 │   ├── recall_by_failure_mode.csv, capacity_table.csv
 │   ├── risk_scores_test.csv                           # ranked inspection list
 │   └── permutation_importance.csv, model_feature_importance.csv, field_availability.csv
-├── report/Machine_Failure_Prediction_Report.pdf (.docx)
+├── report/Machine_Failure_Prediction_Report.pdf (.docx), Machine_Failure_Prediction_Project_Summary.pdf (.docx)
 ├── presentation/AMDOR_Machine_Failure_Presentation.pptx, slide_outline.md
 ├── assets/amdor_logo.png
 ├── MODEL_CARD.md
