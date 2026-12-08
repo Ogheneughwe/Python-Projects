@@ -21,11 +21,11 @@
 | 3 | [Heart Disease Statistical Validation](03-Advanced%20Data%20Analysis%2C%20Statistical%20Validation%20%26%20Feature%20Engineering) | Hypothesis tests and feature evaluation. Six predictors significant at p < 0.001. |
 | 4 to 8 | [HealthConnect No-Show Risk Model](04-Healthconnect-no-show-prediction) | Logistic regression that ranks appointments by no-show risk. Hold-out ROC-AUC 0.689, recall 0.718 at threshold 0.45. |
 
-### AMDOR Analytics Data Science Internship
+### AMDOR Analytics Data Science Internship and Capstone
 
 | Project | What it shows |
 |---|---|
-| [GiftHub Customer Segmentation](Amdor-GiftHub-customer-segmentation) | K-Means customer segments from RFM and cancellations: Champions, Loyal & Active, High-Value at Risk, Hibernating. |
+| [GiftHub Customer Segmentation](https://github.com/Ogheneughwe/Amdor-GiftHub-customer-segmentation) | K-Means customer segments from RFM and cancellations: Champions, Loyal & Active, High-Value at Risk, Hibernating. |
 | [Machine Failure Prediction](https://github.com/Ogheneughwe/Amdor-machine-failure-prediction) | Random forest with a cost-based alert threshold for proactive maintenance. |
 | [Uplift Modelling for Email Marketing](https://github.com/Ogheneughwe/Amdor-uplift-email-marketing) | Which customers an email actually changes, and how to spend a 30% budget. |
 
