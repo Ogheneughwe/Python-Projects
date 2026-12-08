@@ -1,57 +1,134 @@
+<div align="center">
 
-# Heart Disease Prediction Project
+<img src="assets/analystlab_logo.png" alt="AnalystLab Africa" width="200">
 
-## Introduction
-This project focuses on the exploratory data analysis, statistical validation, and feature engineering for a heart disease dataset. The ultimate goal is to develop a robust predictive model to identify individuals at risk of heart disease, enabling early intervention and improved patient outcomes.
+# Heart Disease: Statistical Validation and Feature Engineering
 
-## Installation
-To run this notebook, you will need the following Python libraries. You can install them using `pip`:
+### Testing which patient measurements really separate heart disease from no heart disease, before modelling
 
+<br>
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-statistical%20tests-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-features-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Week](https://img.shields.io/badge/Week-3-63A537?style=for-the-badge)
+
+**Exploratory analysis &nbsp;·&nbsp; Hypothesis tests &nbsp;·&nbsp; Correlation &nbsp;·&nbsp; Feature engineering &nbsp;·&nbsp; Feature evaluation**
+
+<sub>
+
+[**Question**](#-the-question) &nbsp;•&nbsp; [**Results**](#-key-results) &nbsp;•&nbsp; [**Charts**](#-the-evidence) &nbsp;•&nbsp; [**Workflow**](#-workflow) &nbsp;•&nbsp; [**Run it**](#-run-it) &nbsp;•&nbsp; [**Limits**](#-limits)</sub>
+
+**AnalystLab Africa Data Science Internship Programme &nbsp;·&nbsp; Week 3 project**
+
+</div>
+
+<br>
+
+## 🎯 The question
+
+<table>
+<tr>
+<td>
+
+**Which patient measurements are statistically linked to heart disease, and which engineered features should go into a predictive model?**
+
+</td>
+</tr>
+</table>
+
+The data is the cleaned heart disease dataset from Week 2: 918 patients. The aim is a final modelling dataset that supports a model for identifying people at risk, so that follow-up can start earlier.
+
+## 📊 Key results
+
+Every test below gave **p < 0.001**.
+
+| Variable | Test | What it shows |
+|---|---|---|
+| Age | Mann-Whitney U | Patients with heart disease are older. |
+| Maximum heart rate | Mann-Whitney U | Patients with heart disease reach a lower maximum heart rate. |
+| Oldpeak (ST depression) | Mann-Whitney U | Higher in patients with heart disease, with more spread. |
+| ST slope | Chi-square | Flat and downsloping patterns are more common with heart disease. |
+| Exercise angina | Chi-square | Angina during exercise goes with heart disease. |
+| Chest pain type | Chi-square | The asymptomatic type shows a very high rate of heart disease. |
+| Numerical variables together | Spearman correlation | Mostly weak links. The strongest is Age and MaxHR (r = −0.365), so no serious multicollinearity. |
+
+**Takeaway.** Age, MaxHR, Oldpeak, ST slope, exercise angina and chest pain type are the strongest candidates. They should be used together, since no single indicator is enough. These are statistical associations, not causes.
+
+## 📈 The evidence
+
+| | |
+|---|---|
+| <img width="508" alt="Age distribution by heart disease status" src="https://github.com/user-attachments/assets/fbbbcb3b-ca30-4b9c-a6f1-b4a650890ed9" /> | <img width="523" alt="MaxHR by heart disease status" src="https://github.com/user-attachments/assets/39537efe-c867-4aca-86ef-61f9766fecb2" /> |
+| **Age by heart disease status.** | **Maximum heart rate by heart disease status.** |
+| <img width="511" alt="Oldpeak by heart disease status" src="https://github.com/user-attachments/assets/9755589f-1005-4e4b-8ffc-182f634ca0c8" /> | <img width="556" alt="Heart rate to age ratio" src="https://github.com/user-attachments/assets/c97968ab-0b20-454d-8917-fb63aa765161" /> |
+| **Oldpeak by heart disease status.** | **Heart-rate-to-age ratio, an engineered feature.** |
+
+More charts are in the notebook, including resting blood pressure, cholesterol, the ST exercise risk feature, the final modelling dataset and the feature evaluation table.
+
+## 🧭 Workflow
+
+<img width="900" alt="Workflow diagram" src="https://github.com/user-attachments/assets/23c51c42-3ad9-40db-85c7-e78c9074dfd1" />
+
+## 🚀 Run it
+
+**Google Colab:** upload `notebooks/Advanced_Data_Analysis,_Statistical_Validation_&_Feature_Engineering.ipynb` and the CSV from `data/`, then choose *Runtime > Run all*. The notebook reads its file from `/content/sample_data/`, so change that path if you store the file elsewhere.
+
+**On your computer:**
 ```bash
-pip install pandas numpy scipy matplotlib seaborn scikit-learn
+pip install -r requirements.txt
+jupyter notebook "notebooks/Advanced_Data_Analysis,_Statistical_Validation_&_Feature_Engineering.ipynb"
 ```
 
-## Execution Steps
-1.  **Load the Dataset**: Ensure the `clean_encoded_heart_disease_data.csv` file is accessible (e.g., in the `/content/sample_data/` directory as used in the notebook).
-2.  **Run Cells Sequentially**: Execute all code cells in the notebook from top to bottom. The notebook is structured to flow logically through data inspection, exploratory data analysis, statistical testing, and feature engineering.
-3.  **Review Outputs**: Pay attention to the printed outputs, visualizations, and markdown interpretations provided in each section to understand the analysis.
+## 📁 Files
 
-## Workflow/Architecture Diagram
- <img width="1536" height="1024" alt="Workflow Diagram" src="https://github.com/user-attachments/assets/23c51c42-3ad9-40db-85c7-e78c9074dfd1" />
+| Path | Contents |
+|---|---|
+| `notebooks/Advanced_Data_Analysis,_Statistical_Validation_&_Feature_Engineering.ipynb` | Analysis, tests and feature engineering |
+| `data/Final_modelling_heart_disease_dataset_week3.csv` | Final modelling dataset |
+| `data_dictionary.md` | Every feature in the final dataset |
+| `feature_engineering_documentation.md` | How each engineered feature was built |
+| `reports/…Week3_Statistical_Analysis_Summary.pdf` | The tests and what they mean |
+| `reports/…Week3_Business_Insights_and_Recommendation_Report.pdf` | Insights and recommendations |
+| `reports/…Week3_Feature_Evaluation_and_Selection_Summary_Report.pdf` | Which features to keep |
+| `reports/…Week3_Project_Continuity_Summary.pdf` | Link from Week 2 to Week 3 |
 
-## Sample Output Screenshots
-<img width="508" height="346" alt="Age Distri by HDS" src="https://github.com/user-attachments/assets/fbbbcb3b-ca30-4b9c-a6f1-b4a650890ed9" />
-<img width="523" height="350" alt="MaxHR by HDS" src="https://github.com/user-attachments/assets/39537efe-c867-4aca-86ef-61f9766fecb2" />
-<img width="511" height="354" alt="Oldpeak Distri by HDS" src="https://github.com/user-attachments/assets/9755589f-1005-4e4b-8ffc-182f634ca0c8" />
-<img width="521" height="372" alt="RestingBP Distri by HDS" src="https://github.com/user-attachments/assets/87dfe273-3ed1-4a05-b69e-7148997b75ee" />
-<img width="507" height="354" alt="Cholesterol Distri by HDS" src="https://github.com/user-attachments/assets/a7995e25-7d32-4b10-aa10-c4d0b41a5a96" />
-<img width="556" height="362" alt="Heart Rate to Age Ratio by Heart Disease Status" src="https://github.com/user-attachments/assets/c97968ab-0b20-454d-8917-fb63aa765161" />
-<img width="305" height="210" alt="ST Exercise Risk by Heart Disease Status" src="https://github.com/user-attachments/assets/ca994a6c-dd67-4b9c-b2de-fc3a74bc1b8d" />
-<img width="932" height="296" alt="Final Modelling Dataset 1" src="https://github.com/user-attachments/assets/15946ee6-11ee-465c-948a-2c7777cadc17" />
-<img width="930" height="301" alt="Final modelling Dataset 2" src="https://github.com/user-attachments/assets/6439461f-53f1-4aa4-bff9-cead69535408" />
-<img width="954" height="464" alt="Feature Evaluation Table" src="https://github.com/user-attachments/assets/4f84f638-f7e7-4e33-9418-a82d918d55fb" />
+## ⚠️ Limits
 
+- **Sample size:** 918 patients is enough for initial analysis, but a larger and more varied sample would be more reliable.
+- **Source and bias:** the origin of the data is not fully described. It may mainly include people who sought care, and so under-represent undiagnosed cases.
+- **Cleaning:** the raw data may have been imputed or had rows removed before it reached this project.
+- **Missing factors:** family history, genetics, lifestyle and other conditions are not in the data.
+- **Snapshot:** each patient appears once, so progression over time cannot be studied.
+- **Thresholds:** `Age_Group` and `BP_Category` use standard cut-offs. Other cut-offs could change the picture.
+- **Measurement noise:** clinical readings and reported symptoms vary from person to person.
+- This is a training project, not a validated clinical tool.
 
-## Dataset Limitations and Assumptions
-This analysis is based on a specific heart disease dataset with the following limitations and implicit assumptions:
+## 🔭 Next steps
 
-*   **Sample Size:** The dataset contains 918 entries. While sufficient for initial analysis, a larger and more diverse dataset would enhance the generalizability and robustness of the findings.
-*   **Data Source and Representativeness:** The specific origin and representativeness of the dataset are not fully detailed, which might limit the generalizability of findings to broader, diverse populations.
-*   **Potential Bias:** Data collection might contain inherent biases (e.g., primarily individuals who have sought medical attention, potentially underrepresenting undiagnosed cases).
-*   **Missing Information:** Although the cleaned dataset has no missing values, the original raw data may have undergone imputation or row removal, which could influence data distribution.
-*   **Limited Feature Set:** Important external factors (e.g., family history, genetics, detailed lifestyle information, other comorbidities) are not included, potentially limiting a holistic understanding.
-*   **Cross-Sectional Nature:** The dataset represents a snapshot in time, lacking longitudinal information crucial for understanding disease progression.
-*   **Categorization Thresholds:** Engineered features like `Age_Group` and `BP_Category` rely on standard medical thresholds, which might yield slightly different insights if alternative thresholds were used.
-*   **Dependence on Clinical Measurements:** The data relies on clinical measurements and patient-reported symptoms, where subjectivity or measurement variability could introduce noise.
+1. Split into training, validation and test sets.
+2. Train candidate models such as logistic regression, decision trees, random forests and gradient boosting.
+3. Tune hyperparameters on the validation set.
+4. Evaluate once on the test set with accuracy, precision, recall, F1 and ROC-AUC.
+5. Check feature importance against these findings.
+6. Explain model predictions in terms a clinician can use.
 
-## Roadmap for Future Predictive Modeling
+The same approach, applied to appointment data, is in [`04-Healthconnect-no-show-prediction`](../04-Healthconnect-no-show-prediction).
 
-The `Final_Modelling_Dataset` is now prepared for the next phase: predictive modeling.
+## 🛠 Tech stack
 
-1.  **Data Splitting**: Divide the dataset into training, validation, and test sets for robust model development and evaluation.
-2.  **Model Selection**: Choose appropriate machine learning models (e.g., Logistic Regression, Decision Trees, Random Forests, Gradient Boosting Machines) suitable for a binary classification task with mixed feature types.
-3.  **Model Training**: Train selected models on the training data.
-4.  **Hyperparameter Tuning**: Optimize model hyperparameters using the validation set to maximize performance and prevent overfitting.
-5.  **Model Evaluation**: Rigorously assess model performance on the unseen test set using metrics like accuracy, precision, recall, F1-score, and ROC-AUC.
-6.  **Feature Importance Analysis**: Conduct post-modeling analysis to confirm the most significant predictors, further validating EDA insights.
-7.  **Interpretability and Explainability**: Focus on interpreting model predictions, especially for complex models, to provide actionable clinical insights.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![seaborn](https://img.shields.io/badge/seaborn-4C72B0?style=flat-square)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
+
+## 👤 Author
+
+**Ogheneughwe Godwin AKISE**, Data Science Intern, AnalystLab Africa
+
+[LinkedIn](https://www.linkedin.com/in/ogheneughwe-akise) · [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)

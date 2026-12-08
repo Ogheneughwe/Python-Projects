@@ -1,218 +1,126 @@
-# Heart Disease Prediction – AnalystLab Africa Week 2
+<div align="center">
 
-## Project Overview
+<img src="assets/analystlab_logo.png" alt="AnalystLab Africa" width="200">
 
-This project is part of the **AnalystLab Africa Data Science Internship Programme – Week 2: Feature Engineering & Data Preprocessing for Machine Learning**.
+# Heart Disease Data Preparation for Machine Learning
 
-The project prepares a Heart Disease Prediction dataset for future machine-learning modelling. The notebook follows a structured workflow covering data inspection, data cleaning, feature engineering, outlier treatment, categorical encoding, feature scaling, feature selection, and preparation of a final machine-learning-ready dataset.
+### Turning a raw patient dataset into a clean, encoded, scaled table that a model can learn from
 
-## Business Problem
+<br>
 
-The project focuses on preparing patient-level heart disease data so that it can support future predictive modelling. The dataset contains demographic, symptom and clinical variables, while **`HeartDisease`** is the target variable.
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-preprocessing-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Week](https://img.shields.io/badge/Week-2-63A537?style=for-the-badge)
 
-## Project Objective
+**Data cleaning &nbsp;·&nbsp; Feature engineering &nbsp;·&nbsp; Outliers &nbsp;·&nbsp; Encoding &nbsp;·&nbsp; Scaling &nbsp;·&nbsp; Feature selection**
 
-The objective is to transform the raw dataset into a clean, structured and machine-learning-ready dataset by:
+<sub>
 
-1. Inspecting the dataset structure and data types.
-2. Checking missing, invalid and duplicate values.
-3. Cleaning invalid clinical measurements.
-4. Creating useful engineered features.
-5. Detecting and treating potential outliers.
-6. Encoding categorical variables.
-7. Scaling numerical variables where appropriate.
-8. Investigating correlations and feature relevance.
-9. Producing a final dataset suitable for future modelling.
+[**Question**](#-the-question) &nbsp;•&nbsp; [**Results**](#-key-results) &nbsp;•&nbsp; [**Method**](#-method) &nbsp;•&nbsp; [**Run it**](#-run-it) &nbsp;•&nbsp; [**Files**](#-files) &nbsp;•&nbsp; [**Limits**](#-limits)</sub>
 
-## Dataset
+**AnalystLab Africa Data Science Internship Programme &nbsp;·&nbsp; Week 2 project**
 
-The working dataset is `heart.csv`.
+</div>
 
-The target variable is:
+<br>
 
-```text
-HeartDisease
+## 🎯 The question
+
+<table>
+<tr>
+<td>
+
+**Can the heart disease dataset be cleaned and transformed so that it is ready for predictive modelling, without hiding bad values or distorting the data?**
+
+</td>
+</tr>
+</table>
+
+The target is `HeartDisease`. The predictors are demographic, symptom and clinical measurements: `Age`, `Sex`, `ChestPainType`, `RestingBP`, `Cholesterol`, `FastingBS`, `RestingECG`, `MaxHR`, `ExerciseAngina`, `Oldpeak` and `ST_Slope`.
+
+## 📊 Key results
+
+| Step | What was found or done |
+|---|---|
+| Dataset | 918 patients and 12 columns. 508 have heart disease and 410 do not. |
+| Duplicates | None. |
+| Invalid cholesterol | **172** records had `Cholesterol = 0`. They were set to missing and filled with the median of the valid values (**237.0**). |
+| Invalid blood pressure | **1** record had `RestingBP = 0`. It was filled with the median of the valid values (**130.0**). |
+| New features | `Age_Group` (Young 0-44, Middle-Aged 45-59, Elderly 60+) and `BP_Category` (Normal 0-119, Elevated 120-138, Hypertension 139+). The bands are project-defined, not clinical diagnoses. |
+| Outliers | Checked with boxplots and the IQR rule for `MaxHR` and `Oldpeak`. Extreme values were **capped, not deleted**. |
+| Encoding | One-hot encoding for the nominal variables, so no false order is implied. |
+| Scaling | `StandardScaler`, applied after outlier treatment. |
+| Output | A machine-learning-ready dataset, `Machine Learning Ready Dataset.csv`. |
+
+## 🧪 Method
+
+```mermaid
+flowchart LR
+  A[Load and<br>inspect] --> B[Check quality<br>missing, invalid,<br>duplicates]
+  B --> C[Clean invalid<br>values]
+  C --> D[Engineer<br>features]
+  D --> E[Treat<br>outliers]
+  E --> F[One-hot<br>encode]
+  F --> G[Scale]
+  G --> H[Select<br>features]
+  H --> I[ML-ready<br>dataset]
 ```
 
-The predictor variables include demographic, symptom and clinical measurements such as Age, Sex, ChestPainType, RestingBP, Cholesterol, FastingBS, RestingECG, MaxHR, ExerciseAngina, Oldpeak and ST_Slope.
+- **Order matters.** Outliers are treated before scaling, so the IQR bounds stay in the original units.
+- **`FastingBS` is binary,** so continuous IQR rules were not applied to it.
+- **Outlier bounds:** lower = Q1 − 1.5 × IQR, upper = Q3 + 1.5 × IQR.
+- **Correlation is read as association,** not cause. Feature selection flags useful, redundant and weak predictors before modelling.
 
-## Data Cleaning
+## 🚀 Run it
 
-### Cholesterol
+**Google Colab:** upload `notebooks/Heart_Disease_Prediction_Updated.ipynb`, upload `data/heart.csv`, then choose *Runtime > Run all*.
 
-The notebook identified **172 records where `Cholesterol = 0`**. These zeros were treated as invalid values, converted to missing values, and replaced using the median calculated from valid, non-zero observations.
-
-Median used:
-
-```text
-237.0
+**On your computer:**
+```bash
+pip install -r requirements.txt
+jupyter notebook notebooks/Heart_Disease_Prediction_Updated.ipynb
 ```
 
-### RestingBP
+## 📁 Files
 
-The notebook identified **1 record where `RestingBP = 0`**. This value was treated as invalid, converted to a missing value, and replaced using the median of the valid observations.
+| Path | Contents |
+|---|---|
+| `notebooks/Heart_Disease_Prediction_Updated.ipynb` | Full preprocessing workflow |
+| `data/heart.csv` | Original dataset |
+| `data/cleaned_heart_disease_data.csv` | After cleaning |
+| `data/Machine Learning Ready Dataset.csv` | Final encoded and scaled table |
+| `reports/AnalystLab_Africa_Week2_Business_Understanding_Report.pdf` | Business problem |
+| `reports/AnalystLab_Africa_Week2_Data_Preprocessing_Report.pdf` | Preprocessing decisions and evidence |
 
-Median used:
+## ⚠️ Limits
 
-```text
-130.0
-```
+- Median filling of zeros is a simple choice. Other methods could give slightly different values.
+- Age and blood-pressure bands follow project-defined cut-offs.
+- This is a training project. Any later model would not be a validated clinical tool and would need clinical review.
 
-### Duplicate Records
+## 🔭 Next step
 
-Duplicate records were checked and **0 duplicates** were identified.
+Week 3 builds on this table with statistical validation and feature evaluation: [`03-Advanced Data Analysis, Statistical Validation & Feature Engineering`](../03-Advanced%20Data%20Analysis,%20Statistical%20Validation%20%26%20Feature%20Engineering).
 
-## Feature Engineering
+## 🛠 Tech stack
 
-Two additional categorical features were created:
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![seaborn](https://img.shields.io/badge/seaborn-4C72B0?style=flat-square)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
 
-### Age_Group
+## 📖 References
 
-Age was grouped into:
+- AnalystLab Africa. (2026). *Data Science Internship Programme: Week 2, Feature Engineering and Data Preprocessing for Machine Learning* [Assignment brief].
+- scikit-learn developers. (2026). [Imputation of missing values](https://scikit-learn.org/stable/modules/impute.html), [OneHotEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html) and [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html).
+- World Health Organization. (2025). [Cardiovascular diseases (CVDs)](https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)).
 
-- Young: 0–44
-- Middle-Aged: 45–59
-- Elderly: 60+
+## 👤 Author
 
-### BP_Category
+**Ogheneughwe Godwin AKISE**, Data Science Intern, AnalystLab Africa
 
-RestingBP was grouped into project-defined categories:
-
-- Normal: 0–119
-- Elevated: 120–138
-- Hypertension: 139+
-
-These ranges are used as project-defined analytical bins and are not presented as a clinical diagnostic classification.
-
-## Outlier Detection and Treatment
-
-Potential outliers were investigated using boxplots and the **Interquartile Range (IQR)** method.
-
-The main continuous variables investigated for IQR-based treatment were:
-
-- `MaxHR`
-- `Oldpeak`
-
-The IQR boundaries were calculated using:
-
-```text
-Lower Bound = Q1 − 1.5 × IQR
-Upper Bound = Q3 + 1.5 × IQR
-```
-
-Values outside the calculated boundaries were capped rather than deleted. Outlier treatment is performed before standardisation so that the IQR calculations remain interpretable in the variables' original measurement units.
-
-`FastingBS` was not treated using continuous-variable IQR rules because it is a binary feature containing values of 0 and 1.
-
-## Categorical Encoding
-
-Nominal categorical variables were transformed using **One-Hot Encoding**. This creates binary columns for categories without imposing an artificial numerical order.
-
-The encoded features include variables derived from:
-
-- `Sex`
-- `ChestPainType`
-- `RestingECG`
-- `ExerciseAngina`
-- `ST_Slope`
-- `Age_Group`
-- `BP_Category`
-
-## Feature Scaling
-
-The continuous variables requiring standardisation, including `MaxHR` and `Oldpeak`, are scaled using **StandardScaler** after outlier treatment.
-
-Standardisation places features on a comparable scale and is useful for algorithms that are sensitive to differences in feature magnitude.
-
-## Feature Selection and Exploratory Analysis
-
-The notebook investigates relationships between variables using correlation analysis and visualisations. Correlation is interpreted as an **association**, not proof of causation.
-
-Feature-selection analysis is used to identify potentially useful predictors and investigate redundant or weakly associated variables before future model development.
-
-## Final Machine-Learning Dataset
-
-The processed dataset is prepared as `clean_encoded` and contains the cleaned, engineered, encoded and scaled features together with the target variable.
-
-This dataset is intended for the next project stage:
-
-```text
-Machine Learning Model Training
-        ↓
-Model Evaluation
-        ↓
-Model Optimisation
-```
-
-## Project Workflow
-
-```text
-Load Dataset
-      ↓
-Inspect Data Structure
-      ↓
-Check Data Quality
-      ↓
-Clean Invalid Values
-      ↓
-Feature Engineering
-      ↓
-Outlier Detection & Treatment
-      ↓
-One-Hot Encoding
-      ↓
-Feature Scaling
-      ↓
-Feature Selection
-      ↓
-Final ML Dataset
-```
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-
-## Suggested Repository Structure
-
-```text
-Heart-Disease-Prediction/
-│
-├── README.md
-├── heart.csv
-├── Heart_Disease_Prediction_Updated.ipynb
-│
-├── reports/
-│   ├── Business_Understanding_Report.docx
-│   └── Data_Preprocessing_Report.docx
-│
-└── output/
-    └── heart_disease_clean_encoded.csv
-```
-
-## Expected Outcome
-
-The expected Week 2 outcome is a clean and machine-learning-ready dataset that can be used in the next phase of the project for predictive modelling.
-
-The preprocessing stage addresses invalid values, categorical variables, potential outliers and feature-scale differences before model training.
-
-## Important Note
-
-This project is a **data-science and machine-learning training project**. The analysis and any future model are not a clinically validated diagnostic system. Any real-world healthcare application would require appropriate validation, clinical assessment, governance and professional oversight.
-
-## References
-
-AnalystLab Africa. (2026). *Data Science Internship Programme: Week 2 – Feature Engineering & Data Preprocessing for Machine Learning*. Assignment brief.
-
-scikit-learn developers. (2026). *Imputation of missing values*. scikit-learn documentation. https://scikit-learn.org/stable/modules/impute.html
-
-scikit-learn developers. (2026). *OneHotEncoder*. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
-
-scikit-learn developers. (2026). *StandardScaler*. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html
-
-World Health Organization. (2025). *Cardiovascular diseases (CVDs).* https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+[LinkedIn](https://www.linkedin.com/in/ogheneughwe-akise) · [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)

@@ -1,148 +1,124 @@
+<div align="center">
+
+<img src="assets/analystlab_logo.png" alt="AnalystLab Africa" width="200">
+
 # Employee Attrition Analysis
 
-## Overview
+### Understanding who leaves, and which workforce factors go with it, before any model is built
 
-This project analyses employee attrition using the IBM HR Analytics – Employee Attrition & Performance dataset.
+<br>
 
-The project was completed as part of the AnalystLab Africa Data Science Internship Programme, Week 1 assignment.
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebooks-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Week](https://img.shields.io/badge/Week-1-63A537?style=for-the-badge)
 
-The purpose of the project is to understand the workforce, explore patterns associated with employee attrition, generate business-focused insights, and identify variables that may be useful for future predictive modelling.
+**Data inspection &nbsp;·&nbsp; Cleaning &nbsp;·&nbsp; Exploratory analysis &nbsp;·&nbsp; Business insights**
 
----
+<sub>
 
-## Business Problem
+[**Question**](#-the-business-question) &nbsp;•&nbsp; [**Results**](#-key-results) &nbsp;•&nbsp; [**Method**](#-method) &nbsp;•&nbsp; [**Run it**](#-run-it) &nbsp;•&nbsp; [**Files**](#-files) &nbsp;•&nbsp; [**Limits**](#-limits)</sub>
 
-ABC Manufacturing Ltd wants to understand employee attrition before investing in predictive machine learning models.
+**AnalystLab Africa Data Science Internship Programme &nbsp;·&nbsp; Week 1 project**
 
-The analysis focuses on understanding the workforce and identifying potential factors associated with employee attrition.
+</div>
 
-Understanding employee attrition can help organisations identify areas that may require further investigation and support evidence-based workforce and employee-retention decisions.
+<br>
 
----
+## 🎯 The business question
 
-## Business Questions
+ABC Manufacturing Ltd wants to understand employee attrition before it invests in predictive models.
 
-The analysis investigates the following questions:
+<table>
+<tr>
+<td>
 
-1. What does the company's workforce look like?
-2. Which departments have the highest employee attrition?
-3. Does age influence attrition?
-4. Does monthly income affect retention?
-5. Does overtime influence attrition?
-6. Which job roles experience the highest turnover?
-7. Which variables appear important for future predictive modelling?
+**What does the workforce look like, which groups leave most, and which variables should a future attrition model use?**
 
----
+</td>
+</tr>
+</table>
 
-## Objectives
+## 📊 Key results
 
-The main objectives of this project are to:
+The data is the IBM HR Analytics Employee Attrition and Performance dataset: 1,470 employees and 35 columns, with no missing values and no duplicate rows.
 
-- Understand the business problem
-- Inspect and understand the employee dataset
-- Perform initial exploratory data analysis
-- Create meaningful data visualisations
-- Generate business-focused insights
-- Identify potential factors associated with employee attrition
-- Identify variables that may be useful for future predictive modelling
+| Question | Answer |
+|---|---|
+| How many employees left? | 237 of 1,470 (**16.1%**). The target is imbalanced, 1,233 stayed and 237 left. |
+| Does overtime matter? | Yes. **30.5%** of employees who work overtime left, against **10.4%** of those who do not. |
+| Which departments lose most? | Sales 20.6%, Human Resources 19.0%, Research & Development 13.8%. |
+| Which roles lose most? | Sales Representative **39.8%**, Laboratory Technician 23.9%, Human Resources 23.1%. |
+| Does age matter? | Employees who left are younger, with a lower mean and median age. |
+| Does pay matter? | Employees on lower monthly income left more often. |
+| Which variables go with attrition? | Negatively: total working years, job level, monthly income, age, years in current role, years with current manager, stock option level, years at company, job involvement, and job and environment satisfaction. Positively: distance from home. |
 
----
+**Takeaway.** Attrition is concentrated in younger, lower-paid employees, in overtime and in a few roles. These are patterns to investigate, not proven causes. The 16% attrition rate means a future model must handle class imbalance.
 
-## Analysis Areas
+## 🧪 Method
 
-The exploratory analysis focuses on:
+```mermaid
+flowchart LR
+  A[Understand the<br>business problem] --> B[Inspect the data<br>shape, types, quality]
+  B --> C[Clean and group<br>Age_Group, Education_Group]
+  C --> D[Univariate and<br>bivariate EDA]
+  D --> E[Correlation<br>analysis]
+  E --> F[Business insights<br>and next steps]
+```
 
-- Workforce characteristics
-- Department attrition
-- Age and attrition
-- Monthly income and retention
-- Overtime and attrition
-- Job role turnover
-- Potential variables for predictive modelling
+- **Quality checks:** missing values, duplicates, constant columns (`EmployeeCount`, `Over18`, `StandardHours`) and the identifier `EmployeeNumber`.
+- **Grouped features:** `Age_Group`, `Education_Group` and grouped satisfaction and involvement scores, to make charts easier to read.
+- **Charts:** bar charts, histograms, boxplots, a pie chart and an annotated correlation heatmap.
+- **Correlation:** `Attrition` was encoded as 1 for Yes and 0 for No, and constant and non-numeric columns were dropped before the matrix was built.
 
----
+## 🚀 Run it
 
-## Visualisations
+**Google Colab:** upload a notebook from `notebooks/`, upload the CSV from `data/`, then choose *Runtime > Run all*. Run `01` before `02`.
 
-The project includes the following exploratory visualisations:
+**On your computer:**
+```bash
+pip install -r requirements.txt
+jupyter notebook notebooks/02_Employee_Attrition_exploratory_data_analysis.ipynb
+```
 
-- Bar charts
-- Histograms
-- Boxplots
-- Pie chart
+## 📁 Files
 
-These visualisations are used to explore workforce characteristics and investigate potential relationships between employee characteristics and attrition.
+| Path | Contents |
+|---|---|
+| `notebooks/01_Employee_Attrition_data_cleaning.ipynb` | Inspection and cleaning |
+| `notebooks/02_Employee_Attrition_exploratory_data_analysis.ipynb` | EDA, charts and correlation analysis |
+| `data/WA_Fn-UseC_-HR-Employee-Attrition.csv` | Original dataset |
+| `reports/AnalystLab_Africa_Business_Understanding_Report.pdf` | Business problem and questions |
+| `reports/AnalystLab_Africa_Dataset_Inspection_Report.pdf` | Data inspection findings |
+| `reports/AnalystLab_Africa_Employee_Attrition_Reflection_Report (1).pdf` | Reflection on steps and challenges |
+| `reports/Employee-Attrition-Analysis.pptx` | Presentation |
 
----
+## 📚 Data source
 
-## Dataset
+IBM HR Analytics Employee Attrition and Performance dataset: [kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
 
-The project uses the:
+## ⚠️ Limits
 
-**IBM HR Analytics – Employee Attrition & Performance Dataset**
+- The dataset is a published training dataset, not real ABC Manufacturing data.
+- Attrition is 16.1% of employees, so accuracy alone would be a poor measure in any later model.
+- Correlations and group rates are associations. They do not show why people leave.
+- This is exploratory work. No predictive model was built.
 
-The dataset contains employee-related information that can be used to explore factors associated with employee attrition.
+## 🔭 Next steps
 
-Dataset source:
+Feature engineering, statistical testing, encoding of categorical variables, feature selection and a classification model for attrition. The next project, Heart Disease Prediction, builds that workflow on a different dataset.
 
-https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
+## 🛠 Tech stack
 
----
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![seaborn](https://img.shields.io/badge/seaborn-4C72B0?style=flat-square)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
 
-## Tools & Technologies
+## 👤 Author
 
-The following tools and technologies were used:
+**Ogheneughwe Godwin AKISE**, Data Science Intern, AnalystLab Africa
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Google Colab
-- Jupyter Notebook
-
----
-
-## Project Structure
-
-```text
-01-employee-attrition-analysis/
-│
-├── data/
-│   └── employee_attrition_dataset.csv
-│
-├── notebook/
-│   └── Employee_Attrition_EDA.ipynb
-│
-├── reports/
-│   ├── Business_Understanding_Report.pdf
-│   ├── Dataset_Inspection_Report.pdf
-│   └── Reflection_Report.pdf
-│
-├── README.md
-└── requirements.txt
-
----
-
-## **Future Work**
-
-```text
-
-Future development could include:
-
-Feature engineering
-Statistical analysis
-Encoding categorical variables
-Feature selection
-Machine learning classification
-Model evaluation
-Employee attrition prediction
-Author
-
-Ogheneughwe Godwin AKISE
-
-Data Science Intern | AnalystLab Africa
-
-Programme
-
-AnalystLab Africa Data Science Internship Programme
+[LinkedIn](https://www.linkedin.com/in/ogheneughwe-akise) · [GitHub](https://github.com/Ogheneughwe) · [X](https://x.com/ogheneughwe)
