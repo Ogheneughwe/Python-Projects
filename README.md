@@ -25,6 +25,7 @@
 
 | Project | What it shows |
 |---|---|
+| [GiftHub Customer Segmentation](Amdor-GiftHub-customer-segmentation) | K-Means customer segments from RFM and cancellations: Champions, Loyal & Active, High-Value at Risk, Hibernating. |
 | [Machine Failure Prediction](https://github.com/Ogheneughwe/Amdor-machine-failure-prediction) | Random forest with a cost-based alert threshold for proactive maintenance. |
 | [Uplift Modelling for Email Marketing](https://github.com/Ogheneughwe/Amdor-uplift-email-marketing) | Which customers an email actually changes, and how to spend a 30% budget. |
 
